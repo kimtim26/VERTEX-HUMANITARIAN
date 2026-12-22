@@ -1,0 +1,141 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="Vertex Humanitarian & Development Consultancy — research, evidence, advisory, technical assistance and implementation.">
+
+    <meta name="robots" content="index, follow">
+
+    <title>{% block title %}Vertex Humanitarian & Development Consultancy{% endblock %}</title>
+    <link rel="icon" type="image/jpeg" href="{% static 'favicon.jpg' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+        <div class="container nav-wrap">
+
+            <a class="brand" href="{% url 'home' %}" aria-label="Vertex home">
+                <img
+                    class="brand-mark"
+                    src="{% static 'images/vertex-logo-mark.png' %}"
+                    alt=""
+                >
+
+                <span class="brand-text">
+                    <strong>VERTEX</strong>
+                    <small>Humanitarian &amp; Development Consultancy</small>
+                </span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="primary-nav"
+            >
+                <span></span>
+                <span></span>
+                <span class="sr-only">Open navigation</span>
+            </button>
+
+            <nav
+                class="primary-nav"
+                id="primary-nav"
+                aria-label="Primary navigation"
+            >
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'expertise' %}">Expertise</a>
+                <a href="{% url 'capabilities' %}">Capabilities</a>
+                <a href="{% url 'research' %}">Research</a>
+                <a href="{% url 'where-we-work' %}">Where We Work</a>
+                <a class="nav-contact" href="{% url 'contact' %}">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <div>
+                <a class="footer-brand" href="{% url 'home' %}">
+                    <img
+                        class="footer-logo"
+                        src="{% static 'images/vertex-logo-mark.png' %}"
+                        alt="Vertex"
+                    >
+                </a>
+
+                <p>
+                    Research, evidence and locally grounded action for complex
+                    humanitarian and development challenges.
+                </p>
+            </div>
+
+            <div>
+                <p class="footer-label">Explore</p>
+
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'expertise' %}">Expertise</a>
+                <a href="{% url 'capabilities' %}">Capabilities</a>
+                <a href="{% url 'research' %}">Research</a>
+            </div>
+
+            <div>
+                <p class="footer-label">Connect</p>
+
+                <a href="{% url 'contact' %}">
+                    Contact Vertex
+                </a>
+
+                <a href="{% url 'people' %}">
+                    Our People
+                </a>
+
+                <a href="{% url 'where-we-work' %}">
+                    Where We Work
+                </a>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+
+            <span>
+                © {% now "Y" %} Vertex Humanitarian &amp; Development Consultancy Ltd.
+            </span>
+
+            <span>
+                African-led. Globally oriented.
+            </span>
+
+        </div>
+
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

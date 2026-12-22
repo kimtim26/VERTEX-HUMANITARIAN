@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}
+Contact Vertex | Humanitarian & Development Consultancy
+{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="container page-hero-grid">
+
+        <div>
+            <p class="eyebrow">Contact Vertex</p>
+
+            <h1>
+                Start a conversation about
+                <em>the work ahead.</em>
+            </h1>
+        </div>
+
+        <div class="page-hero-intro">
+            <p>
+                Whether you are developing a programme, seeking research and
+                evidence support, or responding to a complex assignment,
+                Vertex welcomes conversations about how we can contribute.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="contact-introduction">
+
+    <div class="container contact-introduction-grid">
+
+        <p class="section-number">
+            01 / Get in touch
+        </p>
+
+        <div>
+
+            <h2>
+                Tell us what you are working on.
+            </h2>
+
+            <p>
+                Share some information about your organisation, assignment
+                or question. We can then consider the context, requirements
+                and appropriate areas of expertise.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="contact-main">
+
+    <div class="container contact-grid">
+
+        <div class="contact-details">
+
+            <p class="section-number">
+                02 / Contact information
+            </p>
+
+            <h2>
+                Let's discuss your needs.
+            </h2>
+
+            <p>
+                Vertex works with institutions, organisations and partners
+                seeking locally grounded research, technical expertise,
+                advisory support and practical programme assistance.
+            </p>
+
+            <div class="contact-detail-list">
+
+                <div>
+                    <span>Email</span>
+                    <p>
+                        Contact details will be added here.
+                    </p>
+                </div>
+
+                <div>
+                    <span>Location</span>
+                    <p>
+                        Uganda · East Africa
+                    </p>
+                </div>
+
+                <div>
+                    <span>Availability</span>
+                    <p>
+                        Available for research, advisory and technical
+                        assignments according to scope and context.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-form-wrap">
+
+            <p class="section-number">
+                03 / Send an enquiry
+            </p>
+
+            <form method="post" class="contact-form">
+
+                {% csrf_token %}
+
+                <div class="form-field">
+
+                    <label for="name">
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="organisation">
+                        Organisation
+                    </label>
+
+                    <input
+                        type="text"
+                        id="organisation"
+                        name="organisation"
+                        placeholder="Organisation name"
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.org"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="subject">
+                        Subject
+                    </label>
+
+                    <select
+                        id="subject"
+                        name="subject"
+                    >
+                        <option value="">
+                            Select an area
+                        </option>
+
+                        <option value="research">
+                            Research &amp; Evidence
+                        </option>
+
+                        <option value="expertise">
+                            Technical Expertise
+                        </option>
+
+                        <option value="advisory">
+                            Advisory &amp; Institutional Support
+                        </option>
+
+                        <option value="monitoring">
+                            Monitoring, Evaluation &amp; Learning
+                        </option>
+
+                        <option value="partnership">
+                            Partnership / Collaboration
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="message">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="7"
+                        placeholder="Tell us briefly about your assignment or enquiry."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="button button-dark"
+                >
+                    Send enquiry
+                    <span>→</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="contact-note">
+
+    <div class="container">
+
+        <p class="section-number">
+            04 / Before you contact us
+        </p>
+
+        <div class="contact-note-grid">
+
+            <h2>
+                Useful context helps us understand the assignment.
+            </h2>
+
+            <div>
+                <p>
+                    Where appropriate, you can include information about the
+                    geographic context, programme stage, key questions,
+                    expected outputs or technical support required.
+                </p>
+
+                <p>
+                    We will use this information to understand the nature of
+                    the enquiry and identify the most appropriate response.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="contact-closing">
+
+    <div class="container">
+
+        <p class="eyebrow">
+            Vertex Humanitarian &amp; Development Consultancy
+        </p>
+
+        <h2>
+            Evidence, expertise and local intelligence for complex challenges.
+        </h2>
+
+    </div>
+
+</section>
+
+{% endblock %}

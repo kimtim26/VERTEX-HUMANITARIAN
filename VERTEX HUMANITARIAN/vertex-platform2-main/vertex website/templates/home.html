@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+
+{% block title %}
+Vertex | Humanitarian & Development Consultancy
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="hero-copy">
+
+            <p class="eyebrow">
+                African-led · Globally oriented
+            </p>
+
+            <h1>
+                Evidence that moves <em>action</em> forward.
+            </h1>
+
+            <p class="hero-lead">
+                Vertex Humanitarian &amp; Development Consultancy brings together
+                research, evidence, technical expertise and locally grounded knowledge
+                to address complex humanitarian and development challenges.
+            </p>
+
+            <div class="hero-actions">
+
+                <a
+                    class="button button-dark"
+                    href="{% url 'expertise' %}"
+                >
+                    Explore our expertise
+                    <span>→</span>
+                </a>
+
+                <a
+                    class="text-link"
+                    href="{% url 'contact' %}"
+                >
+                    Partner with Vertex
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="hero-visual"
+            aria-label="Vertex humanitarian and development image"
+        >
+
+            <div class="hero-image"></div>
+
+            <div class="hero-caption">
+                <span>
+                    Research · Co-Creation · Communitarism
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="statement">
+
+    <div class="container statement-grid">
+
+        <p class="section-number">
+            01 / Who we are
+        </p>
+
+        <div>
+
+            <h2>
+                Bridging knowledge, policy, programming and lived realities.
+            </h2>
+
+            <p>
+                Vertex works across humanitarian action, development, peace,
+                protection, mental health and psychosocial support, livelihoods,
+                climate resilience, research and social transformation.
+            </p>
+
+            <a
+                class="text-link"
+                href="{% url 'about' %}"
+            >
+                Discover Vertex
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="process">
+
+    <div class="container">
+
+        <div class="section-intro">
+
+            <p class="section-number">
+                02 / Our approach
+            </p>
+
+            <h2>
+                From understanding the problem to measuring change.
+            </h2>
+
+            <p>
+                Our model connects the stages of the programme cycle rather than
+                treating them as isolated activities.
+            </p>
+
+        </div>
+
+
+        <div
+            class="process-line"
+            aria-label="Vertex programme cycle"
+        >
+
+            <div>
+                <span>01</span>
+                <strong>Research</strong>
+            </div>
+
+            <div>
+                <span>02</span>
+                <strong>Evidence</strong>
+            </div>
+
+            <div>
+                <span>03</span>
+                <strong>Strategy</strong>
+            </div>
+
+            <div>
+                <span>04</span>
+                <strong>Co-Creation</strong>
+            </div>
+
+            <div>
+                <span>05</span>
+                <strong>Implementation</strong>
+            </div>
+
+            <div>
+                <span>06</span>
+                <strong>Learning</strong>
+            </div>
+
+            <div>
+                <span>07</span>
+                <strong>Transformation</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="expertise">
+
+    <div class="container">
+
+        <div class="section-intro split">
+
+            <div>
+
+                <p class="section-number">
+                    03 / Expertise
+                </p>
+
+                <h2>
+                    Six connected portfolios.
+                </h2>
+
+            </div>
+
+            <p>
+                Multidisciplinary expertise designed for complex, fragile
+                and crisis-affected settings.
+            </p>
+
+        </div>
+
+
+        <div class="expertise-grid">
+
+            <a
+                href="{% url 'expertise' %}"
+                class="expertise-card"
+            >
+                <span>01</span>
+
+                <h3>
+                    Humanitarian Action &amp; HDP Nexus
+                </h3>
+
+                <p>
+                    Response, recovery, resilience, conflict sensitivity
+                    and disaster risk reduction.
+                </p>
+
+                <b>↗</b>
+            </a>
+
+
+            <a
+                href="{% url 'expertise' %}"
+                class="expertise-card"
+            >
+                <span>02</span>
+
+                <h3>
+                    Human Wellbeing, MHPSS &amp; Protection
+                </h3>
+
+                <p>
+                    MHPSS, protection, safeguarding, social wellbeing
+                    and community-based support.
+                </p>
+
+                <b>↗</b>
+            </a>
+
+
+            <a
+                href="{% url 'expertise' %}"
+                class="expertise-card"
+            >
+                <span>03</span>
+
+                <h3>
+                    Peace, Social Cohesion &amp; Transformation
+                </h3>
+
+                <p>
+                    Peacebuilding, reconciliation, dialogue, mediation
+                    and conflict transformation.
+                </p>
+
+                <b>↗</b>
+            </a>
+
+
+            <a
+                href="{% url 'expertise' %}"
+                class="expertise-card"
+            >
+                <span>04</span>
+
+                <h3>
+                    Livelihoods, Resilience &amp; Climate
+                </h3>
+
+                <p>
+                    Livelihoods, economic empowerment, climate adaptation
+                    and community resilience.
+                </p>
+
+                <b>↗</b>
+            </a>
+
+
+            <a
+                href="{% url 'research' %}"
+                class="expertise-card"
+            >
+                <span>05</span>
+
+                <h3>
+                    Research, Evidence &amp; Learning
+                </h3>
+
+                <p>
+                    Assessments, evaluations, operational research,
+                    citizen science and PMEL.
+                </p>
+
+                <b>↗</b>
+            </a>
+
+
+            <a
+                href="{% url 'capabilities' %}"
+                class="expertise-card"
+            >
+                <span>06</span>
+
+                <h3>
+                    Advisory, Institutional Strengthening &amp; Assurance
+                </h3>
+
+                <p>
+                    Advisory, capacity strengthening, programme design,
+                    verification and technical assistance.
+                </p>
+
+                <b>↗</b>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="capability-band">
+
+    <div class="container capability-grid">
+
+        <div>
+
+            <p class="section-number">
+                04 / Partner with us
+            </p>
+
+            <h2>
+                A partner for institutions working where conventional
+                approaches are insufficient.
+            </h2>
+
+        </div>
+
+
+        <div class="capability-list">
+
+            <span>Localization</span>
+            <span>HDP Nexus</span>
+            <span>Research &amp; Community Engagement</span>
+            <span>Third-Party Monitoring</span>
+            <span>Implementation Support</span>
+            <span>Compliance &amp; Safeguarding</span>
+            <span>Surge Capacity</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="closing">
+
+    <div class="container">
+
+        <p class="eyebrow">
+            The Vertex promise
+        </p>
+
+        <h2>
+            Global ambition. Local intelligence. Evidence-driven action.
+        </h2>
+
+        <a
+            class="button button-light"
+            href="{% url 'contact' %}"
+        >
+            Start a conversation
+            <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
