@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ person.full_name }} | Vertex People{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">{{ person.get_role_category_display }}</p><h1>{{ person.full_name }}</h1></div><div class="page-hero-intro"><p>{{ person.position }}</p></div></div></section>
+<section><div class="container content-detail">{% if person.photograph %}<img src="{{ person.photograph.url }}" alt="{{ person.full_name }}">{% endif %}{% if person.biography %}<h2>Biography</h2><p>{{ person.biography|linebreaksbr }}</p>{% endif %}{% if person.education %}<h2>Education and qualifications</h2><p>{{ person.education|linebreaksbr }}</p>{% endif %}{% if person.experience %}<h2>Professional experience</h2><p>{{ person.experience|linebreaksbr }}</p>{% endif %}{% if person.areas_of_expertise %}<h2>Areas of expertise</h2><p>{{ person.areas_of_expertise|linebreaksbr }}</p>{% endif %}{% if person.memberships %}<h2>Professional memberships</h2><p>{{ person.memberships|linebreaksbr }}</p>{% endif %}</div></section>
+{% endblock %}

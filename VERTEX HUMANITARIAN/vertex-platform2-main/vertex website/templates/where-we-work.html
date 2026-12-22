@@ -5,6 +5,9 @@ Where We Work | Vertex Humanitarian & Development Consultancy
 {% endblock %}
 
 {% block content %}
+{% if locations %}
+<section><div class="container"><div class="section-intro"><p class="section-number">Verified presence</p><h2>Operating locations</h2></div><div class="where-region-grid">{% for location in locations %}<div class="where-region"><span>{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ location }}</h3><p>{{ location.description|default:location.get_presence_type_display }}</p></div>{% endfor %}</div></div></section>
+{% endif %}
 
 <section class="page-hero">
     <div class="container page-hero-grid">

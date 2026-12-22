@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Policies & Governance | Vertex Humanitarian & Development Consultancy{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">Policies &amp; Governance</p><h1>Approved <em>documents.</em></h1></div><div class="page-hero-intro"><p>Only formally approved policy documents should be published here.</p></div></div></section>
+<section><div class="container"><div class="capabilities-list">{% for policy in policies %}<article class="capability-row"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h2>{{ policy.title }}</h2>{% if policy.description %}<p>{{ policy.description }}</p>{% endif %}{% if policy.publication_date %}<p>Published {{ policy.publication_date|date:"j M Y" }}{% if policy.version %} · Version {{ policy.version }}{% endif %}</p>{% endif %}<p><a class="text-link" href="{{ policy.pdf_file.url }}" download>Download policy <span>→</span></a></p></div></article>{% empty %}<p>No approved policies have been published yet.</p>{% endfor %}</div></div></section>
+{% endblock %}

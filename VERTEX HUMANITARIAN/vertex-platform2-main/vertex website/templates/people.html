@@ -5,6 +5,9 @@ Our People | Vertex Humanitarian & Development Consultancy
 {% endblock %}
 
 {% block content %}
+{% if team %}
+<section><div class="container"><div class="section-intro"><p class="section-number">Approved profiles</p><h2>Leadership and team</h2></div><div class="people-areas">{% for person in team %}<div class="people-area"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h3><a href="{{ person.get_absolute_url }}">{{ person.full_name }}</a></h3><p>{{ person.position }}</p></div></div>{% endfor %}</div></div></section>
+{% endif %}
 
 <section class="page-hero">
     <div class="container page-hero-grid">

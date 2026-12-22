@@ -9,6 +9,12 @@
           content="Vertex Humanitarian & Development Consultancy — research, evidence, advisory, technical assistance and implementation.">
 
     <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vertex Humanitarian & Development Consultancy">
+    <meta property="og:title" content="{% block og_title %}Vertex Humanitarian & Development Consultancy{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Research, evidence, advisory and technical assistance for humanitarian and development action.{% endblock %}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/Vertex Humanitarian Globe Logo.png' %}">
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 
     <title>{% block title %}Vertex Humanitarian & Development Consultancy{% endblock %}</title>
     <link rel="icon" type="image/jpeg" href="{% static 'favicon.jpg' %}">
@@ -34,8 +40,8 @@
             <a class="brand" href="{% url 'home' %}" aria-label="Vertex home">
                 <img
                     class="brand-mark"
-                    src="{% static 'images/vertex-logo-mark.png' %}"
-                    alt=""
+                    src="{% static 'images/Vertex Humanitarian Globe Logo.png' %}"
+                    alt="Vertex Humanitarian & Development Consultancy"
                 >
 
                 <span class="brand-text">
@@ -63,8 +69,11 @@
                 <a href="{% url 'about' %}">About</a>
                 <a href="{% url 'expertise' %}">Expertise</a>
                 <a href="{% url 'capabilities' %}">Capabilities</a>
+                <a href="{% url 'projects' %}">Projects</a>
                 <a href="{% url 'research' %}">Research</a>
+                <a href="{% url 'people' %}">People</a>
                 <a href="{% url 'where-we-work' %}">Where We Work</a>
+                <a href="{% url 'news' %}">News</a>
                 <a class="nav-contact" href="{% url 'contact' %}">Contact</a>
             </nav>
 
@@ -83,14 +92,13 @@
                 <a class="footer-brand" href="{% url 'home' %}">
                     <img
                         class="footer-logo"
-                        src="{% static 'images/vertex-logo-mark.png' %}"
-                        alt="Vertex"
+                        src="{% static 'images/Vertex Humanitarian Globe Logo.png' %}"
+                        alt="Vertex Humanitarian & Development Consultancy"
                     >
                 </a>
 
                 <p>
-                    Research, evidence and locally grounded action for complex
-                    humanitarian and development challenges.
+                    Transforming Lives through Research, Co-Creation and Communitarism.
                 </p>
             </div>
 

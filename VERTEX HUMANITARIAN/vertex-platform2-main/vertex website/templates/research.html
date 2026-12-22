@@ -5,6 +5,9 @@ Research & Evidence | Vertex Humanitarian & Development Consultancy
 {% endblock %}
 
 {% block content %}
+{% if publications %}
+<section><div class="container"><div class="section-intro"><p class="section-number">Published knowledge</p><h2>Approved publications</h2></div><div class="capabilities-list">{% for publication in publications %}<article class="capability-row"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><p>{{ publication.get_category_display }}{% if publication.publication_date %} · {{ publication.publication_date|date:"j M Y" }}{% endif %}</p><h3><a href="{{ publication.get_absolute_url }}">{{ publication.title }}</a></h3>{% if publication.description %}<p>{{ publication.description|truncatewords:35 }}</p>{% endif %}</div></article>{% endfor %}</div></div></section>
+{% endif %}
 
 <section class="page-hero">
     <div class="container page-hero-grid">

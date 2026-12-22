@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ publication.title }} | Vertex Publications{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">Publication</p><h1>{{ publication.title }}</h1></div><div class="page-hero-intro">{% if publication.author_or_institution %}<p>{{ publication.author_or_institution }}</p>{% endif %}</div></div></section>
+<section><div class="container content-detail">{% if publication.description %}<p>{{ publication.description|linebreaksbr }}</p>{% endif %}{% if publication.pdf_file %}<p><a class="button button-dark" href="{{ publication.pdf_file.url }}" download>Download PDF</a></p>{% elif publication.download_link %}<p><a class="button button-dark" href="{{ publication.download_link }}" rel="noopener">Open publication</a></p>{% endif %}</div></section>
+{% endblock %}

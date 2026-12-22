@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} | Vertex Projects{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">Verified project</p><h1>{{ project.title }}</h1></div><div class="page-hero-intro"><p>{% if project.country %}{{ project.country }}{% endif %}{% if project.year %} · {{ project.year }}{% endif %}</p></div></div></section>
+<section><div class="container content-detail">
+{% if project.cover_image %}<img src="{{ project.cover_image.url }}" alt="{{ project.title }}">{% endif %}
+<dl>{% if project.location %}<dt>Location</dt><dd>{{ project.location }}</dd>{% endif %}{% if project.commissioning_organisation %}<dt>Commissioning organisation</dt><dd>{{ project.commissioning_organisation }}</dd>{% endif %}{% if project.period %}<dt>Period</dt><dd>{{ project.period }}</dd>{% endif %}{% if project.sector %}<dt>Sector</dt><dd>{{ project.sector }}</dd>{% endif %}{% if project.project_type %}<dt>Project type</dt><dd>{{ project.project_type }}</dd>{% endif %}</dl>
+<h2>Assignment</h2><p>{{ project.assignment_description|linebreaksbr }}</p>
+{% if project.vertex_role %}<h2>Vertex role</h2><p>{{ project.vertex_role|linebreaksbr }}</p>{% endif %}{% if project.methodology %}<h2>Methodology</h2><p>{{ project.methodology|linebreaksbr }}</p>{% endif %}{% if project.results %}<h2>Results and deliverables</h2><p>{{ project.results|linebreaksbr }}</p>{% endif %}
+</div></section>
+{% endblock %}
