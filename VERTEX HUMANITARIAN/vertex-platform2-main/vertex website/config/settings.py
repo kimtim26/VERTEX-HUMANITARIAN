@@ -3,14 +3,11 @@ import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "").strip()
 if not SECRET_KEY:
-    if os.getenv("DJANGO_DEBUG", "True").lower() == "true":
-        SECRET_KEY = "django-insecure-local-development-only"
-    else:
-        raise RuntimeError("DJANGO_SECRET_KEY must be configured when DEBUG is disabled.")
+    raise RuntimeError("DJANGO_SECRET_KEY must be configured.")
 
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
 def _csv_environment_values(name):
     return [
