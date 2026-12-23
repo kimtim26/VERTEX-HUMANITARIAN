@@ -5,10 +5,6 @@ Where We Work | Vertex Humanitarian & Development Consultancy
 {% endblock %}
 
 {% block content %}
-{% if locations %}
-<section><div class="container"><div class="section-intro"><p class="section-number">Country expertise</p><h2>Documented geographic coverage</h2><p>These countries reflect documented areas of expertise. They do not represent published offices or confirmed project activity unless separately verified.</p></div><div class="where-region-grid">{% for location in locations %}<div class="where-region"><span>{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ location.country }}</h3><p>{{ location.description }}</p></div>{% endfor %}</div></div></section>
-{% endif %}
-
 <section class="page-hero">
     <div class="container page-hero-grid">
 
@@ -31,6 +27,10 @@ Where We Work | Vertex Humanitarian & Development Consultancy
 
     </div>
 </section>
+
+{% if locations %}
+<section class="documented-countries"><div class="container"><div class="section-intro"><p class="section-number">Country expertise</p><h2>Documented geographic coverage</h2><p>These are documented areas of expertise; they do not imply an established office or active project in every country.</p></div><div class="country-cloud">{% for location in locations %}<article class="country-entry"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h3>{{ location.country }}</h3><p>{{ location.description }}</p></div></article>{% endfor %}</div></div></section>
+{% endif %}
 
 
 <section class="where-introduction">

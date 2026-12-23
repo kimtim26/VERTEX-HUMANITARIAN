@@ -5,14 +5,6 @@ Our Expertise | Vertex Humanitarian & Development Consultancy
 {% endblock %}
 
 {% block content %}
-{% if portfolios %}
-<section class="expertise-detail"><div class="container">
-{% for portfolio in portfolios %}
-<article class="expertise-detail-row"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h2>{{ portfolio.title }}</h2><p>{{ portfolio.summary }}</p>{% if portfolio.services %}<ul>{% for service in portfolio.services.splitlines %}<li>{{ service }}</li>{% endfor %}</ul>{% endif %}</div></article>
-{% endfor %}
-</div></section>
-{% endif %}
-
 <section class="page-hero">
     <div class="container page-hero-grid">
 
@@ -35,6 +27,14 @@ Our Expertise | Vertex Humanitarian & Development Consultancy
 
     </div>
 </section>
+
+{% if portfolios %}
+<section class="expertise-detail dynamic-expertise"><div class="container">
+{% for portfolio in portfolios %}
+<article class="expertise-detail-row"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h2>{{ portfolio.title }}</h2><p>{{ portfolio.summary }}</p>{% if portfolio.services %}<ul>{% for service in portfolio.services.splitlines %}<li>{{ service }}</li>{% endfor %}</ul>{% endif %}</div></article>
+{% endfor %}
+</div></section>
+{% endif %}
 
 
 <section class="expertise-overview">

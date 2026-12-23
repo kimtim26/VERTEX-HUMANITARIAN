@@ -5,14 +5,6 @@ Capabilities | Vertex Humanitarian & Development Consultancy
 {% endblock %}
 
 {% block content %}
-{% if capabilities %}
-<section class="capabilities-list-section"><div class="container"><div class="section-intro"><p class="section-number">Company capabilities</p><h2>Actual technical and institutional capabilities</h2></div><div class="capabilities-list">
-{% for capability in capabilities %}
-<div class="capability-row"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h3>{{ capability.title }}</h3><p>{{ capability.summary }}</p>{% if capability.deliverables %}<ul>{% for deliverable in capability.deliverables.splitlines %}<li>{{ deliverable }}</li>{% endfor %}</ul>{% endif %}</div></div>
-{% endfor %}
-</div></div></section>
-{% endif %}
-
 <section class="page-hero">
     <div class="container page-hero-grid">
 
@@ -35,6 +27,14 @@ Capabilities | Vertex Humanitarian & Development Consultancy
 
     </div>
 </section>
+
+{% if capabilities %}
+<section class="capabilities-list-section dynamic-capabilities"><div class="container"><div class="section-intro"><p class="section-number">Company capabilities</p><h2>Actual technical and institutional capabilities</h2></div><div class="capabilities-list">
+{% for capability in capabilities %}
+<div class="capability-row"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h3>{{ capability.title }}</h3><p>{{ capability.summary }}</p>{% if capability.deliverables %}<ul>{% for deliverable in capability.deliverables.splitlines %}<li>{{ deliverable }}</li>{% endfor %}</ul>{% endif %}</div></div>
+{% endfor %}
+</div></div></section>
+{% endif %}
 
 
 <section class="capabilities-introduction">

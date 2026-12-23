@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}News & Insights | Vertex Humanitarian & Development Consultancy{% endblock %}
 {% block content %}
-<section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">News &amp; Insights</p><h1>Institutional <em>updates.</em></h1></div></div></section>
-<section><div class="container">
+<section class="page-hero news-hero"><div class="container page-hero-grid"><div><p class="eyebrow">News &amp; Insights</p><h1>Institutional <em>updates.</em></h1></div><div class="page-hero-intro"><p>Perspectives, announcements and learning from Vertex’s work.</p></div></div></section>
+<section class="news-archive"><div class="container">
 <form method="get" class="filter-form"><label>Search<input type="search" name="q" value="{{ request.GET.q }}"></label><label>Category<select name="category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item }}" {% if request.GET.category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label><button class="button button-dark" type="submit">Search</button></form>
-<div class="capabilities-list">{% for article in articles %}<article class="capability-row"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><p>{{ article.category }}{% if article.publish_at %} · {{ article.publish_at|date:"j M Y" }}{% endif %}</p><h2><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h2><p>{{ article.excerpt|truncatewords:35 }}</p></div></article>{% empty %}<p>No published articles are available yet.</p>{% endfor %}</div>
+<div class="news-grid">{% for article in articles %}<article class="news-entry"><p class="news-meta">{{ article.category }}{% if article.publish_at %} · {{ article.publish_at|date:"j M Y" }}{% endif %}</p><h2><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h2><p>{{ article.excerpt|truncatewords:35 }}</p><a class="text-link" href="{{ article.get_absolute_url }}">Read article</a></article>{% empty %}<p class="empty-state">No published articles are available yet.</p>{% endfor %}</div>
 </div></section>
 {% endblock %}

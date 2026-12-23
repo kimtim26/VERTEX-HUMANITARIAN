@@ -32,6 +32,7 @@ def home(request):
         "projects": Project.objects.filter(is_published=True),
         "publications": Publication.objects.filter(is_published=True)[:3],
         "locations": Location.objects.filter(is_published=True),
+        "team": TeamMember.objects.filter(is_published=True),
     })
 
 

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}
 Vertex | Humanitarian & Development Consultancy
@@ -31,7 +32,6 @@ Vertex | Humanitarian & Development Consultancy
                     href="{% url 'expertise' %}"
                 >
                     Explore our expertise
-                    <span>→</span>
                 </a>
 
                 <a
@@ -39,7 +39,6 @@ Vertex | Humanitarian & Development Consultancy
                     href="{% url 'contact' %}"
                 >
                     Partner with Vertex
-                    <span>↗</span>
                 </a>
 
             </div>
@@ -52,7 +51,13 @@ Vertex | Humanitarian & Development Consultancy
             aria-label="Vertex humanitarian and development image"
         >
 
-            <div class="hero-image"></div>
+            <div class="hero-image">
+                <div class="hero-graphic">
+                    <span class="hero-graphic-kicker">Vertex Humanitarian</span>
+                    <img class="hero-symbol" src="{% static 'images/vertex-logo-mark.png' %}" alt="Vertex globe logo mark">
+                    <span class="hero-graphic-caption">Research <i></i> Co-creation <i></i> Local leadership</span>
+                </div>
+            </div>
 
             <div class="hero-caption">
                 <span>
@@ -354,6 +359,45 @@ Vertex | Humanitarian & Development Consultancy
 </section>
 
 
+<section class="home-geography">
+    <div class="container home-geography-grid">
+        <div class="home-geography-intro">
+            <p class="section-number">Geographic experience</p>
+            <h2>Regional expertise, grounded in context.</h2>
+            <p>These are documented areas of expertise—not a statement that Vertex maintains offices or active projects in every country.</p>
+            <a class="text-link" href="{% url 'where-we-work' %}">Explore geographic coverage</a>
+        </div>
+        <div class="country-cloud">
+            {% for location in locations %}
+            <span>{{ location.country }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<section class="home-leadership">
+    <div class="container">
+        <div class="home-leadership-heading">
+            <div>
+                <p class="section-number">Leadership</p>
+                <h2>Specialist leadership. Shared purpose.</h2>
+            </div>
+            <a class="text-link" href="{% url 'people' %}">Meet the team</a>
+        </div>
+        <div class="leadership-strip">
+            {% for person in team %}
+            <article class="leadership-item">
+                <span>{{ person.get_role_category_display }}</span>
+                <h3>{{ person.full_name }}</h3>
+                <p>{{ person.position }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
 <section class="closing">
 
     <div class="container">
@@ -371,7 +415,6 @@ Vertex | Humanitarian & Development Consultancy
             href="{% url 'contact' %}"
         >
             Start a conversation
-            <span>→</span>
         </a>
 
     </div>

@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Our Projects | Vertex Humanitarian & Development Consultancy{% endblock %}
 {% block content %}
-<section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">Our Projects</p><h1>Verified <em>experience.</em></h1></div><div class="page-hero-intro"><p>Assignments are published only from verified project information.</p></div></div></section>
-<section><div class="container">
+<section class="page-hero project-hero"><div class="container page-hero-grid"><div><p class="eyebrow">Our Projects</p><h1>Verified <em>experience.</em></h1></div><div class="page-hero-intro"><p>Assignments are published only from verified project information.</p></div></div></section>
+<section class="project-archive"><div class="container">
 <form method="get" class="filter-form">
 <label>Country<select name="country"><option value="">All countries</option>{% for item in countries %}<option value="{{ item }}" {% if request.GET.country == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
 <label>Sector<select name="sector"><option value="">All sectors</option>{% for item in sectors %}<option value="{{ item }}" {% if request.GET.sector == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
@@ -11,6 +11,6 @@
 <button class="button button-dark" type="submit">Filter</button>
 </form>
 <div class="capabilities-list">
-{% for project in projects %}<article class="capability-row"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h2><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h2><p>{% if project.country %}{{ project.country }}{% endif %}{% if project.sector %} · {{ project.sector }}{% endif %}{% if project.year %} · {{ project.year }}{% endif %}</p><p>{{ project.assignment_description|truncatewords:28 }}</p></div></article>{% empty %}<p>No verified projects have been published yet.</p>{% endfor %}
+{% for project in projects %}<article class="capability-row project-entry"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h2><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h2><p>{% if project.country %}{{ project.country }}{% endif %}{% if project.sector %} · {{ project.sector }}{% endif %}{% if project.year %} · {{ project.year }}{% endif %}</p><p>{{ project.assignment_description|truncatewords:28 }}</p></div></article>{% empty %}<p class="empty-state">No verified projects have been published yet.</p>{% endfor %}
 </div></div></section>
 {% endblock %}

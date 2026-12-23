@@ -28,6 +28,7 @@
     >
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/premium.css' %}">
 </head>
 
 <body>
@@ -55,10 +56,10 @@
                 type="button"
                 aria-expanded="false"
                 aria-controls="primary-nav"
+                aria-label="Open navigation"
             >
                 <span></span>
                 <span></span>
-                <span class="sr-only">Open navigation</span>
             </button>
 
             <nav
@@ -66,15 +67,30 @@
                 id="primary-nav"
                 aria-label="Primary navigation"
             >
-                <a href="{% url 'about' %}">About</a>
-                <a href="{% url 'expertise' %}">Expertise</a>
-                <a href="{% url 'capabilities' %}">Capabilities</a>
-                <a href="{% url 'projects' %}">Projects</a>
-                <a href="{% url 'research' %}">Research</a>
-                <a href="{% url 'people' %}">People</a>
-                <a href="{% url 'where-we-work' %}">Where We Work</a>
-                <a href="{% url 'news' %}">News</a>
-                <a class="nav-contact" href="{% url 'contact' %}">Contact</a>
+                <a class="{% if request.resolver_match.url_name == 'about' %}is-active{% endif %}"
+                   href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>About</a>
+                <a class="{% if request.resolver_match.url_name == 'expertise' %}is-active{% endif %}"
+                   href="{% url 'expertise' %}" {% if request.resolver_match.url_name == 'expertise' %}aria-current="page"{% endif %}>Expertise</a>
+                <details class="nav-dropdown {% if request.resolver_match.url_name == 'capabilities' or request.resolver_match.url_name == 'projects' or request.resolver_match.url_name == 'project-detail' or request.resolver_match.url_name == 'where-we-work' %}is-active{% endif %}">
+                    <summary>Our work</summary>
+                    <div class="nav-menu">
+                        <a href="{% url 'capabilities' %}" {% if request.resolver_match.url_name == 'capabilities' %}aria-current="page"{% endif %}>Capabilities</a>
+                        <a href="{% url 'projects' %}" {% if request.resolver_match.url_name == 'projects' or request.resolver_match.url_name == 'project-detail' %}aria-current="page"{% endif %}>Projects</a>
+                        <a href="{% url 'where-we-work' %}" {% if request.resolver_match.url_name == 'where-we-work' %}aria-current="page"{% endif %}>Where We Work</a>
+                    </div>
+                </details>
+                <details class="nav-dropdown {% if request.resolver_match.url_name == 'research' or request.resolver_match.url_name == 'publication-detail' or request.resolver_match.url_name == 'news' or request.resolver_match.url_name == 'article-detail' or request.resolver_match.url_name == 'policies' %}is-active{% endif %}">
+                    <summary>Insights</summary>
+                    <div class="nav-menu">
+                        <a href="{% url 'research' %}" {% if request.resolver_match.url_name == 'research' or request.resolver_match.url_name == 'publication-detail' %}aria-current="page"{% endif %}>Research &amp; Publications</a>
+                        <a href="{% url 'news' %}" {% if request.resolver_match.url_name == 'news' or request.resolver_match.url_name == 'article-detail' %}aria-current="page"{% endif %}>News &amp; Insights</a>
+                        <a href="{% url 'policies' %}" {% if request.resolver_match.url_name == 'policies' %}aria-current="page"{% endif %}>Policies</a>
+                    </div>
+                </details>
+                <a class="{% if request.resolver_match.url_name == 'people' or request.resolver_match.url_name == 'person-detail' %}is-active{% endif %}"
+                   href="{% url 'people' %}" {% if request.resolver_match.url_name == 'people' or request.resolver_match.url_name == 'person-detail' %}aria-current="page"{% endif %}>People</a>
+                <a class="nav-contact {% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}"
+                   href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>Contact</a>
             </nav>
 
         </div>

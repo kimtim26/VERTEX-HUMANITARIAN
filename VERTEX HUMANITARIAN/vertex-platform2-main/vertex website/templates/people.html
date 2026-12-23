@@ -5,10 +5,6 @@ Our People | Vertex Humanitarian & Development Consultancy
 {% endblock %}
 
 {% block content %}
-{% if team %}
-<section><div class="container"><div class="section-intro"><p class="section-number">Leadership</p><h2>Leadership and team</h2></div><div class="people-areas">{% for person in team %}<div class="people-area"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h3><a href="{{ person.get_absolute_url }}">{{ person.full_name }}</a></h3><p>{{ person.position }}</p>{% if person.public_email %}<p><a href="mailto:{{ person.public_email }}">{{ person.public_email }}</a></p>{% endif %}</div></div>{% endfor %}</div></div></section>
-{% endif %}
-
 <section class="page-hero">
     <div class="container page-hero-grid">
 
@@ -31,6 +27,10 @@ Our People | Vertex Humanitarian & Development Consultancy
 
     </div>
 </section>
+
+{% if team %}
+<section class="people-directory"><div class="container"><div class="people-directory-heading"><p class="section-number">Leadership</p><h2>People behind the work</h2></div><div class="leadership-strip">{% for person in team %}<article class="leadership-item"><span>{{ person.get_role_category_display }}</span><h3><a href="{{ person.get_absolute_url }}">{{ person.full_name }}</a></h3><p>{{ person.position }}</p>{% if person.public_email %}<a class="people-email" href="mailto:{{ person.public_email }}">{{ person.public_email }}</a>{% endif %}</article>{% endfor %}</div></div></section>
+{% endif %}
 
 
 <section class="people-introduction">
