@@ -80,25 +80,23 @@ Contact Vertex | Humanitarian & Development Consultancy
             <div class="contact-detail-list">
 
                 <div>
-                    <span>Email</span>
-                    <p>
-                        Contact details will be added here.
-                    </p>
+                    <span>Registered office</span>
+                    <p>{{ company.registered_office|default:"Registered office details require final company confirmation." }}</p>
                 </div>
 
                 <div>
-                    <span>Location</span>
-                    <p>
-                        Uganda · East Africa
-                    </p>
+                    <span>Postal address</span>
+                    <p>{{ company.postal_address|default:"Postal address details require final company confirmation." }}</p>
                 </div>
 
                 <div>
-                    <span>Availability</span>
-                    <p>
-                        Available for research, advisory and technical
-                        assignments according to scope and context.
-                    </p>
+                    <span>General email</span>
+                    {% if company.general_email %}<p><a href="mailto:{{ company.general_email }}">{{ company.general_email }}</a></p>{% else %}<p>General email address not yet supplied.</p>{% endif %}
+                </div>
+
+                <div>
+                    <span>Telephone</span>
+                    {% if company.phone %}<p>{{ company.phone }}</p>{% else %}<p>Telephone number not yet supplied.</p>{% endif %}
                 </div>
 
             </div>

@@ -3,6 +3,7 @@ from django.contrib import admin
 from .models import (
     Article,
     Capability,
+    CompanyInformation,
     Enquiry,
     ExpertisePortfolio,
     Location,
@@ -11,6 +12,11 @@ from .models import (
     Publication,
     TeamMember,
 )
+
+
+@admin.register(CompanyInformation)
+class CompanyInformationAdmin(admin.ModelAdmin):
+    list_display = ("public_name", "registered_name", "general_email", "phone")
 
 
 class PublishedAdmin(admin.ModelAdmin):

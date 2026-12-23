@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="description"
-          content="Vertex Humanitarian & Development Consultancy — research, evidence, advisory, technical assistance and implementation.">
+          content="{{ company.public_name|default:'Vertex Humanitarian & Development Consultancy' }} — research, evidence, advisory, technical assistance and implementation.">
 
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Vertex Humanitarian & Development Consultancy">
+    <meta property="og:site_name" content="{{ company.public_name|default:'Vertex Humanitarian & Development Consultancy' }}">
     <meta property="og:title" content="{% block og_title %}Vertex Humanitarian & Development Consultancy{% endblock %}">
     <meta property="og:description" content="{% block og_description %}Research, evidence, advisory and technical assistance for humanitarian and development action.{% endblock %}">
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/Vertex Humanitarian Globe Logo.png' %}">
@@ -41,7 +41,7 @@
                 <img
                     class="brand-mark"
                     src="{% static 'images/Vertex Humanitarian Globe Logo.png' %}"
-                    alt="Vertex Humanitarian & Development Consultancy"
+                    alt="{{ company.public_name|default:'Vertex Humanitarian & Development Consultancy' }}"
                 >
 
                 <span class="brand-text">
@@ -98,7 +98,7 @@
                 </a>
 
                 <p>
-                    Transforming Lives through Research, Co-Creation and Communitarism.
+                    {{ company.slogan|default:"Transforming Lives through Research, Co-Creation and Communitarism." }}
                 </p>
             </div>
 

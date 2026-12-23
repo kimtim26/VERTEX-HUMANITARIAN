@@ -9,6 +9,7 @@ from .forms import EnquiryForm
 from .models import (
     Article,
     Capability,
+    CompanyInformation,
     ExpertisePortfolio,
     Location,
     PolicyDocument,
@@ -18,8 +19,15 @@ from .models import (
 )
 
 
+def company_context():
+    return {
+        "company": CompanyInformation.objects.filter(pk=1).first(),
+    }
+
+
 def home(request):
     return render(request, "home.html", {
+        **company_context(),
         "expertise_portfolios": ExpertisePortfolio.objects.filter(is_published=True),
         "projects": Project.objects.filter(is_published=True),
         "publications": Publication.objects.filter(is_published=True)[:3],
@@ -28,17 +36,19 @@ def home(request):
 
 
 def about(request):
-    return render(request, "about.html")
+    return render(request, "about.html", company_context())
 
 
 def expertise(request):
     return render(request, "expertise.html", {
+        **company_context(),
         "portfolios": ExpertisePortfolio.objects.filter(is_published=True),
     })
 
 
 def capabilities(request):
     return render(request, "capabilities.html", {
+        **company_context(),
         "capabilities": Capability.objects.filter(is_published=True),
     })
 
@@ -52,6 +62,7 @@ def research(request):
     if query:
         publications = publications.filter(Q(title__icontains=query) | Q(description__icontains=query) | Q(author_or_institution__icontains=query))
     return render(request, "research.html", {
+        **company_context(),
         "publications": publications,
         "categories": Publication.CATEGORY_CHOICES,
     })
@@ -59,12 +70,14 @@ def research(request):
 
 def where_we_work(request):
     return render(request, "where-we-work.html", {
+        **company_context(),
         "locations": Location.objects.filter(is_published=True),
     })
 
 
 def people(request):
     return render(request, "people.html", {
+        **company_context(),
         "team": TeamMember.objects.filter(is_published=True),
     })
 
@@ -94,7 +107,7 @@ def contact(request):
                 logging.getLogger(__name__).exception("Unable to send enquiry notification")
         submitted = True
         form = EnquiryForm()
-    return render(request, "contact.html", {"form": form, "submitted": submitted})
+    return render(request, "contact.html", {**company_context(), "form": form, "submitted": submitted})
 
 
 def project_list(request):

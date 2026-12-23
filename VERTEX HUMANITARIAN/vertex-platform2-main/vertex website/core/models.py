@@ -12,6 +12,27 @@ class PublishedModel(models.Model):
         abstract = True
 
 
+class CompanyInformation(models.Model):
+    public_name = models.CharField(max_length=240, default="Vertex Humanitarian & Development Consultancy")
+    registered_name = models.CharField(max_length=240, blank=True)
+    slogan = models.CharField(max_length=240, blank=True)
+    overview = models.TextField(blank=True)
+    vision = models.TextField(blank=True)
+    mission = models.TextField(blank=True)
+    purpose = models.TextField(blank=True)
+    registered_office = models.TextField(blank=True)
+    postal_address = models.TextField(blank=True)
+    general_email = models.EmailField(blank=True)
+    phone = models.CharField(max_length=40, blank=True)
+
+    class Meta:
+        verbose_name = "Company information"
+        verbose_name_plural = "Company information"
+
+    def __str__(self):
+        return self.public_name
+
+
 class ExpertisePortfolio(PublishedModel):
     title = models.CharField(max_length=180)
     slug = models.SlugField(unique=True)
@@ -121,6 +142,7 @@ class TeamMember(PublishedModel):
     experience = models.TextField(blank=True)
     areas_of_expertise = models.TextField(blank=True)
     memberships = models.TextField(blank=True)
+    public_email = models.EmailField(blank=True)
     order = models.PositiveIntegerField(default=0)
 
     class Meta:

@@ -58,9 +58,11 @@ About Vertex | Humanitarian & Development Consultancy
                 transformation.
             </p>
             <h3>Vision</h3>
-            <p>To become a globally trusted African consultancy and knowledge platform advancing equitable, resilient and locally led humanitarian and development transformation.</p>
+            <p>{{ company.vision|default:"To become a globally trusted African consultancy and knowledge platform advancing equitable, resilient and locally led humanitarian and development transformation." }}</p>
             <h3>Mission</h3>
-            <p>To generate evidence, strengthen systems, co-create solutions, and support communities and institutions to address complex humanitarian and development challenges and achieve sustainable social transformation.</p>
+            <p>{{ company.mission|default:"To generate evidence, strengthen systems, co-create solutions, and support communities and institutions to address complex humanitarian and development challenges and achieve sustainable social transformation." }}</p>
+            <h3>Purpose</h3>
+            <p>{{ company.purpose|default:"We exist to bridge the gap between knowledge, policy, programming and lived realities." }}</p>
         </div>
 
     </div>
