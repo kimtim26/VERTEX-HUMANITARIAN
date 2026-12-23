@@ -12,11 +12,41 @@ if not SECRET_KEY:
 
 DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
-    if host.strip()
+def _csv_environment_values(name):
+    return [
+        value.strip()
+        for value in os.getenv(name, "").split(",")
+        if value.strip()
+    ]
+
+
+def _deployment_host(value):
+    return value.strip().removeprefix("https://").removeprefix("http://").rstrip("/")
+
+
+vercel_hosts = [
+    _deployment_host(value)
+    for value in (
+        os.getenv("VERCEL_URL", ""),
+        os.getenv("VERCEL_PROJECT_PRODUCTION_URL", ""),
+        "vertex-humanitarian-jw7w8rz4j-nkumbauniversity058-9642.vercel.app",
+    )
+    if value.strip()
 ]
+
+ALLOWED_HOSTS = list(dict.fromkeys([
+    "127.0.0.1",
+    "localhost",
+    *vercel_hosts,
+    *_csv_environment_values("DJANGO_ALLOWED_HOSTS"),
+]))
+
+CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([
+    "http://127.0.0.1",
+    "http://localhost",
+    *[f"https://{host}" for host in vercel_hosts],
+    *_csv_environment_values("DJANGO_CSRF_TRUSTED_ORIGINS"),
+]))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
